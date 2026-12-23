@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.js text
+*.mjs text
+*.json text
+*.yml text
+*.yaml text
+*.md text
+*.svg text
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary

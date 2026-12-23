@@ -1,0 +1,66 @@
+{
+  "name": "dsh-deep-think",
+  "version": "1.0.0",
+  "description": "DSH 插件：运行中实时显示深度思考卡片（自动译成中文，可切原文），回合结束即关闭；每个已结束回合在对话尾部保留「已深度思考」回顾，可展开查看随会话日志保存的思考过程。网页端与手机端共用。",
+  "license": "MIT",
+  "author": "Trajan-by",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Trajan-by/dsh-deep-think.git"
+  },
+  "homepage": "https://github.com/Trajan-by/dsh-deep-think#readme",
+  "bugs": {
+    "url": "https://github.com/Trajan-by/dsh-deep-think/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "deep-think",
+    "reasoning",
+    "translation",
+    "ui"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs/preview.svg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "ci": "npm run check && npm test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

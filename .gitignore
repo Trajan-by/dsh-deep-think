@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# logs & temp output
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# local test artifacts
+coverage/
+test-results/
+*.tmp
+*.out
+
+# editor / IDE
+.vscode/
+.idea/
+
+# local screenshots and scratch files
+.scr-*
+*.shot.mjs
